@@ -52,3 +52,12 @@ with open('romeo_and_juliet.txt',encoding='utf-8') as ro:
         word_frequency[word] = word_frequency.get(word, 0) + 1
     ro_most_repeated = [word for (word, weight) in sorted(word_frequency.items(),key=lambda item: item[1],reverse=True)][:10]
 print(ro_most_repeated)
+
+# Read the hacker news csv file and find out:
+    # Count the number of lines containing python or Python
+with open('hacker_news.csv',encoding='utf-8') as hn:
+    python_count = sum(1 for line in hn if re.search(r'\bpython\b', line, re.I))
+    # Count the number lines containing JavaScript, javascript or Javascript
+    javascript_count = sum(1 for line in hn if re.search(r'\bjavascript\b', line, re.I))
+    # Count the number lines containing Java and not JavaScript
+    java_count = sum(1 for line in hn if re.search(r'\bjava\b', line, re.I) and not re.search(r'\bjavascript\b', line, re.I))
